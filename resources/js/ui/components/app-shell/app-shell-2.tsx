@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { cn } from '../../lib/utils';
 import {
   Sidebar,
@@ -40,8 +41,8 @@ export function AppShellV2({
     <TooltipProvider>
       <SidebarProvider
         defaultOpen={sidebarDefaultOpen}
+        style={{ '--sidebar-width': '260px' } as CSSProperties}
         className={cn(
-          '[--sidebar-width:260px]',
           '[--sidebar-border:transparent]',
           '[&_[data-slot=sidebar-inner]]:border [&_[data-slot=sidebar-inner]]:border-border/80',
           '[&_[data-slot=sidebar-inner]]:shadow-xs [&_[data-slot=sidebar-inner]]:shadow-black/5',
@@ -61,19 +62,20 @@ export function AppShellV2({
           <AppShellHeader
             brand={brand}
             breadcrumb={breadcrumb}
+            className="md:pt-2 md:[&>div]:pl-2"
             headerActions={headerActions}
             navigation={navigation}
             parent={parent}
             title={title}
           />
-          <main
+          <div
             className={cn(
-              'flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-3',
-              // contentClassName,
+              'flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-2 md:pl-2',
+              contentClassName,
             )}
           >
             {children}
-          </main>
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>
@@ -101,22 +103,30 @@ function AppShellV2Sidebar({
   return (
     <NavigationSearchProvider>
       <Sidebar collapsible="icon" variant="floating">
-        <SidebarHeader className="flex flex-col gap-2 in-data-[state=collapsed]:items-start in-data-[state=collapsed]:justify-center">
-          <div className="flex w-full flex-row items-center justify-between">
-            <AppShellBrand
-              brand={brand}
-              className="min-h-10 px-0.5"
-              nameClassName="in-data-[state=collapsed]:hidden"
-            />
-            <SidebarTrigger className="opacity-60 hover:opacity-100 [&_svg]:transition-transform [&_svg]:duration-200 in-data-[state=collapsed]:[&_svg]:rotate-180" />
-          </div>
-          <AppShellNavSearch className="p-0" navigation={navigation} />
+        <SidebarHeader className="flex-row items-center justify-between in-data-[state=collapsed]:flex-col in-data-[state=collapsed]:items-start">
+          <AppShellBrand
+            brand={brand}
+            className="min-h-10 px-0.5"
+            fallbackClassName="rounded-md"
+            nameClassName="font-medium in-data-[state=collapsed]:hidden"
+          />
+          <SidebarTrigger className="shrink-0 opacity-60 hover:opacity-100 [&_svg]:transition-transform [&_svg]:duration-200 in-data-[state=collapsed]:[&_svg]:rotate-180" />
         </SidebarHeader>
-        <SidebarContent>
+        <SidebarContent
+          className={cn(
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:border [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:border-transparent',
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:text-accent-foreground/80 [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:bg-transparent! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:text-foreground!',
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:border-border/60! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:bg-background! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:text-foreground!',
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:shadow-xs! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:shadow-black/5!',
+            '[&_[data-slot=sidebar-menu-button]>:is(svg,i)]:opacity-60 [&_[data-slot=sidebar-menu-button]:hover>:is(svg,i)]:opacity-100',
+            '[&_[data-slot=sidebar-menu-button][data-active]>:is(svg,i):first-child]:text-primary [&_[data-slot=sidebar-menu-button][data-active]>:is(svg,i):first-child]:opacity-100',
+          )}
+        >
+          <AppShellNavSearch className="pb-2" navigation={navigation} />
           <AppShellNavMain mode="collapsible" navigation={navigation} />
         </SidebarContent>
-        <SidebarFooter className="px-1! in-data-[state=collapsed]:px-1!">
-          <div className="px-2">
+        <SidebarFooter>
+          <div className="px-1">
             <Separator />
           </div>
           <AppShellNavWorkspace

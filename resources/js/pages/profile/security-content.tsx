@@ -53,7 +53,6 @@ export function SecurityContent({
               onClick={() => setOpen(true)}
             />
             {twoFactor && <TwoFactorSettings settings={twoFactor} />}
-            <SecurityRow label={t('account.active_sessions')} />
           </div>
         </FramePanel>
       </Frame>

@@ -37,6 +37,11 @@ type BrandColor = (typeof BRAND_COLORS)[number]['value'];
 export function PreferencesContent() {
   const { props } = usePage<AdminPanelPageProps>();
   const { locale, setLocale, supportedLocales, t } = useAdminPanelI18n();
+  const layoutItems: { value: Layout; label: string }[] = [
+    { value: 'default', label: t('account.layout_default') },
+    { value: 'app-shell-2', label: t('account.layout_app_shell_2') },
+    { value: 'app-shell-3', label: t('account.layout_app_shell_3') },
+  ];
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'system';
     const value = window.localStorage.getItem('parse-admin-panel-theme');
@@ -141,22 +146,19 @@ export function PreferencesContent() {
         </PreferenceRow>
         <PreferenceRow label={t('account.layout')}>
           <Select
+            items={layoutItems}
             value={layout}
-            onValueChange={(value) => value && setLayout(value as Layout)}
+            onValueChange={(value) => value && setLayout(value)}
           >
             <SelectTrigger className="w-40">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="default">
-                {t('account.layout_default')}
-              </SelectItem>
-              <SelectItem value="app-shell-2">
-                {t('account.layout_app_shell_2')}
-              </SelectItem>
-              <SelectItem value="app-shell-3">
-                {t('account.layout_app_shell_3')}
-              </SelectItem>
+              {layoutItems.map(({ value, label }) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </PreferenceRow>

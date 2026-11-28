@@ -309,7 +309,6 @@ function AccountSecurityContent({
             'Google Authenticator',
             'Add an extra layer of protection to your account.',
           ],
-          ['Active sessions', 'Review the devices currently signed in.'],
         ]}
         actions={{ Password: () => setPasswordSheetOpen(true) }}
       />
