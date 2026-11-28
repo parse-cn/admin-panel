@@ -9,7 +9,6 @@ import {
   AdminPanelBreadcrumbTrail,
 } from '../components/admin-panel-breadcrumb';
 import { ResourceDetailSheet } from '../components/resource-detail';
-import { TopLoader } from '../components/top-loader';
 import { AdminPanelI18nProvider } from '../i18n/admin-panel-i18n';
 import { useAdminPanelI18n } from '../i18n/admin-panel-i18n';
 import type { AdminPanelPageProps, AdminPanelUser } from '../types';
@@ -76,10 +75,13 @@ export function AdminPanelPersistentLayout({
   parent,
   title,
 }: AdminPanelPersistentLayoutProps) {
+  useEffect(() => {
+    document.documentElement.setAttribute('data-app-ready', '');
+  }, []);
+
   return (
     <AdminPanelI18nProvider>
       <AdminPanelBreadcrumbProvider>
-        <TopLoader />
         <LocalizedAdminPanelLayout
           accountMenuItems={accountMenuItems}
           contentClassName={contentClassName}
