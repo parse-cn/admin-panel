@@ -103,23 +103,20 @@ function AppShellV2Sidebar({
   return (
     <NavigationSearchProvider>
       <Sidebar collapsible="icon" variant="floating">
-        <SidebarHeader className="flex-row items-center justify-between in-data-[state=collapsed]:flex-col in-data-[state=collapsed]:items-start">
+        <SidebarHeader className="shrink-0 flex-row items-center justify-between group-data-[collapsible=icon]:flex-col">
           <AppShellBrand
             brand={brand}
-            className="min-h-10 px-0.5"
+            className="min-h-10 px-0.5 group-data-[collapsible=icon]:shrink-0"
             fallbackClassName="rounded-md"
-            nameClassName="font-medium in-data-[state=collapsed]:hidden"
+            nameClassName="font-medium group-data-[collapsible=icon]:hidden"
           />
-          <SidebarTrigger className="shrink-0 opacity-60 hover:opacity-100 [&_svg]:transition-transform [&_svg]:duration-200 in-data-[state=collapsed]:[&_svg]:rotate-180" />
+          <SidebarTrigger className="shrink-0 opacity-60 hover:opacity-100 [&_svg]:transition-transform [&_svg]:duration-200 group-data-[collapsible=icon]:[&_svg]:rotate-180" />
         </SidebarHeader>
         <SidebarContent
           className={cn(
-            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:border [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:border-transparent',
-            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])]:text-accent-foreground/80 [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:bg-transparent! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:text-foreground!',
-            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:border-border/60! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:bg-background! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:text-foreground!',
-            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:shadow-xs! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button])[data-active]]:shadow-black/5!',
-            '[&_[data-slot=sidebar-menu-button]>:is(svg,i)]:opacity-60 [&_[data-slot=sidebar-menu-button]:hover>:is(svg,i)]:opacity-100',
-            '[&_[data-slot=sidebar-menu-button][data-active]>:is(svg,i):first-child]:text-primary [&_[data-slot=sidebar-menu-button][data-active]>:is(svg,i):first-child]:opacity-100',
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active])]:text-accent-foreground/80',
+            '[&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:bg-transparent! [&_:is([data-slot=sidebar-menu-button],[data-slot=sidebar-menu-sub-button]):not([data-active]):hover]:text-foreground!',
+            '[&_[data-slot=sidebar-menu-button]:not([data-active])>:is(svg,i)]:opacity-60 [&_[data-slot=sidebar-menu-button]:not([data-active]):hover>:is(svg,i)]:opacity-100',
           )}
         >
           <AppShellNavSearch className="pb-2" navigation={navigation} />

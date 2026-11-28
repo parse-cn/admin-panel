@@ -10,9 +10,7 @@
 */
 @font-face {
   font-family: "remixicon";
-  src:
-    url("remixicon.woff2?t=1769685282643") format("woff2"),
-    url("remixicon.ttf?t=1769685282643") format("truetype");
+  src: url("remixicon.woff2?inline") format("woff2");
   font-display: swap;
 }
 
