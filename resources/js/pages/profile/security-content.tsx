@@ -1,5 +1,5 @@
 import { Form } from '@inertiajs/react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { TwoFactorSettings } from './two-factor-settings';
 import type { TwoFactorSettingsProps } from './two-factor-settings';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
@@ -13,7 +13,6 @@ import {
 import {
   Frame,
   FrameDescription,
-  FrameFooter,
   FrameHeader,
   FramePanel,
   FrameTitle,
@@ -72,36 +71,45 @@ export function SecurityContent({
             method="put"
             className="flex min-h-0 flex-1 flex-col"
           >
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-6">
-              <PasswordInput
-                label={t('account.current_password')}
-                name="current_password"
-                placeholder={t('account.current_password')}
-                autoComplete="current-password"
-              />
-              <PasswordInput
-                label={t('account.new_password')}
-                name="password"
-                placeholder={t('account.new_password')}
-                autoComplete="new-password"
-              />
-              <PasswordInput
-                label={t('account.confirm_new_password')}
-                name="password_confirmation"
-                placeholder={t('account.confirm_new_password')}
-                autoComplete="new-password"
-              />
-            </div>
-            <SheetFooter className="flex-row justify-end border-t px-5 py-4 sm:px-6">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setOpen(false)}
-              >
-                {t('account.cancel')}
-              </Button>
-              <Button type="submit">{t('account.change_password')}</Button>
-            </SheetFooter>
+            {({ errors, processing }) => (
+              <>
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-6">
+                  <PasswordInput
+                    label={t('account.current_password')}
+                    name="current_password"
+                    placeholder={t('account.current_password')}
+                    autoComplete="current-password"
+                    error={errors.current_password}
+                  />
+                  <PasswordInput
+                    label={t('account.new_password')}
+                    name="password"
+                    placeholder={t('account.new_password')}
+                    autoComplete="new-password"
+                    error={errors.password}
+                  />
+                  <PasswordInput
+                    label={t('account.confirm_new_password')}
+                    name="password_confirmation"
+                    placeholder={t('account.confirm_new_password')}
+                    autoComplete="new-password"
+                    error={errors.password_confirmation}
+                  />
+                </div>
+                <SheetFooter className="flex-row justify-end border-t px-5 py-4 sm:px-6">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setOpen(false)}
+                  >
+                    {t('account.cancel')}
+                  </Button>
+                  <Button type="submit" disabled={processing}>
+                    {t('account.change_password')}
+                  </Button>
+                </SheetFooter>
+              </>
+            )}
           </Form>
         </SheetContent>
       </Sheet>
@@ -114,24 +122,31 @@ function PasswordInput({
   name,
   placeholder,
   autoComplete,
+  error,
 }: {
   label: string;
   name: string;
   placeholder: string;
   autoComplete: string;
+  error?: string;
 }) {
   const [visible, setVisible] = useState(false);
+  const inputId = useId();
+  const errorId = `${inputId}-error`;
   const { t } = useAdminPanelI18n();
 
   return (
-    <label className="flex flex-col gap-2 text-sm font-medium">
-      {label}
+    <div className="flex flex-col gap-2 text-sm font-medium">
+      <label htmlFor={inputId}>{label}</label>
       <InputGroup>
         <InputGroupInput
+          id={inputId}
           name={name}
           type={visible ? 'text' : 'password'}
           placeholder={placeholder}
           autoComplete={autoComplete}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
         />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
@@ -152,7 +167,12 @@ function PasswordInput({
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-    </label>
+      {error && (
+        <span id={errorId} role="alert" className="text-sm text-destructive">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }
 
