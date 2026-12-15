@@ -273,7 +273,9 @@ function LocalizedAdminPanelLayout({
         }}
         navigation={props.navigation}
         navigationMode={
-          panel.id === 'admin' || panel.id === 'merchant'
+          appShell !== 'app-shell-3' ||
+          panel.id === 'admin' ||
+          panel.id === 'merchant'
             ? 'collapsible'
             : 'sections'
         }
