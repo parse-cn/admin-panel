@@ -92,19 +92,6 @@ export function DataGridView({
       resource.columns.filter((column) => !column.detailOnly && !column.hidden),
     [resource.columns],
   );
-  // The surplus width of an auto-layout table needs a home. Text-like columns
-  // (ids, titles, names) share it proportionally, so amount/date columns hug
-  // their content and stay flush toward the right edge, even without a
-  // row-actions column.
-  const fillColumnIds = useMemo(() => {
-    const flexibleTypes = new Set(['text', 'identity']);
-
-    return new Set(
-      visibleColumns
-        .filter((column) => flexibleTypes.has(column.type))
-        .map((column) => column.name),
-    );
-  }, [visibleColumns]);
   const {
     changeConditions,
     changeSearch,
@@ -153,7 +140,11 @@ export function DataGridView({
           const cell = (
             <CrudCell
               collapseJson
-              column={column}
+              column={
+                column.type === 'text' && column.truncate === undefined
+                  ? { ...column, truncate: true }
+                  : column
+              }
               href={
                 column.type === 'identity' &&
                 column.link === 'show' &&
@@ -214,7 +205,9 @@ export function DataGridView({
         },
         meta: {
           headerTitle: column.label,
-          fill: fillColumnIds.has(column.name) || undefined,
+          fill:
+            column.type === 'identity' ||
+            (column.type === 'text' && column.link === 'show'),
           cellClassName:
             column.type === 'decimal' || column.type === 'signed-decimal'
               ? 'text-right whitespace-nowrap'
@@ -248,7 +241,7 @@ export function DataGridView({
           ]
         : []),
     ],
-    [callbacks, enableSelection, fillColumnIds, resource, showRowActions, t, visibleColumns],
+    [callbacks, enableSelection, resource, showRowActions, t, visibleColumns],
   );
 
   const sorting: SortingState = filters.sort
@@ -310,6 +303,10 @@ export function DataGridView({
     state: { pagination, rowSelection, sorting },
   });
 
+  const hasFillColumn = table
+    .getVisibleLeafColumns()
+    .some((column) => column.columnDef.meta?.fill);
+
   return (
     <ReuiDataGrid
       table={table}
@@ -324,7 +321,13 @@ export function DataGridView({
         rowBorder: true,
         width: 'auto',
       }}
-      tableClassNames={{ bodyRow: '[&>td]:h-10' }}
+      tableClassNames={{
+        base:
+          records.data.length > 0 && !hasFillColumn
+            ? 'w-auto min-w-0'
+            : undefined,
+        bodyRow: '[&>td]:h-10',
+      }}
     >
       <Frame variant="default" spacing="sm" className="w-full" dense>
         <DataGridHeader

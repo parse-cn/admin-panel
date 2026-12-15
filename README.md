@@ -498,8 +498,10 @@ final class CustomerResource extends AdminPanelResource
 | `hidden` | bool | `false` | 不渲染该列 |
 | `visible` | bool | `true` | 列表默认是否展示该列，用户可在列设置中调整 |
 | `copyable` | bool | `false` | 显示为可点击复制的等宽文本 |
-| `truncate` | bool | `false` | 限宽截断并显示 title |
+| `truncate` | bool | 列表中的 `text` 为 `true`，其余为 `false` | 限宽并以省略号显示，悬停可看原文。设为 `false` 可关闭截断 |
 | `truncateMiddle` | bool | `false` | 中间省略（适合长 ID，超过 14 字符时 `前7…后7`） |
+
+列表中的普通文本列按内容排版。可见的 `identity` 列和配置了 `link: 'show'` 的文本列分配表格剩余宽度。没有这类可见列时，列表按内容宽度排列。
 
 例如，默认隐藏邮箱列，允许用户在列设置中开启：
 
