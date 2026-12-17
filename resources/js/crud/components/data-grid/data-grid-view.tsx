@@ -205,9 +205,7 @@ export function DataGridView({
         },
         meta: {
           headerTitle: column.label,
-          fill:
-            column.type === 'identity' ||
-            (column.type === 'text' && column.link === 'show'),
+          fill: true,
           cellClassName:
             column.type === 'decimal' || column.type === 'signed-decimal'
               ? 'text-right whitespace-nowrap'
@@ -303,10 +301,6 @@ export function DataGridView({
     state: { pagination, rowSelection, sorting },
   });
 
-  const hasFillColumn = table
-    .getVisibleLeafColumns()
-    .some((column) => column.columnDef.meta?.fill);
-
   return (
     <ReuiDataGrid
       table={table}
@@ -321,13 +315,7 @@ export function DataGridView({
         rowBorder: true,
         width: 'auto',
       }}
-      tableClassNames={{
-        base:
-          records.data.length > 0 && !hasFillColumn
-            ? 'w-auto min-w-0'
-            : undefined,
-        bodyRow: '[&>td]:h-10',
-      }}
+      tableClassNames={{ bodyRow: '[&>td]:h-10' }}
     >
       <Frame variant="default" spacing="sm" className="w-full" dense>
         <DataGridHeader

@@ -501,7 +501,7 @@ final class CustomerResource extends AdminPanelResource
 | `truncate` | bool | 列表中的 `text` 为 `true`，其余为 `false` | 限宽并以省略号显示，悬停可看原文。设为 `false` 可关闭截断 |
 | `truncateMiddle` | bool | `false` | 中间省略（适合长 ID，超过 14 字符时 `前7…后7`） |
 
-列表中的普通文本列按内容排版。可见的 `identity` 列和配置了 `link: 'show'` 的文本列分配表格剩余宽度。没有这类可见列时，列表按内容宽度排列。
+列表铺满容器，所有可见数据列按表头和内容自动分配宽度。选择列和操作列保持紧凑。显示或隐藏列时，浏览器会重新计算列宽。
 
 例如，默认隐藏邮箱列，允许用户在列设置中开启：
 
