@@ -84,6 +84,7 @@ abstract class AdminPanelResource extends EloquentCrudResource
     public static function definition(): array
     {
         $definition = parent::definition();
+        $definition['detailWidth'] = static::detail()->width;
         $panel = request()->attributes->get('admin_panel');
 
         if (! $panel instanceof PanelRuntime) {

@@ -5,6 +5,7 @@ namespace Parse\AdminPanel\Resources\Details;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 final readonly class Detail
 {
@@ -12,6 +13,7 @@ final readonly class Detail
     private function __construct(
         private DetailPresentation $presentation,
         private ?Closure $pageWhen = null,
+        public string $width = 'md',
     ) {}
 
     public static function make(): self
@@ -21,13 +23,22 @@ final readonly class Detail
 
     public function asPage(): self
     {
-        return new self(DetailPresentation::Page);
+        return new self(DetailPresentation::Page, width: $this->width);
     }
 
     /** @param Closure(Request, Model): bool $condition */
     public function asPageWhen(Closure $condition): self
     {
-        return new self($this->presentation, $condition);
+        return new self($this->presentation, $condition, $this->width);
+    }
+
+    public function width(string $width): self
+    {
+        if (! in_array($width, ['sm', 'md', 'lg', 'xl', '2xl'], true)) {
+            throw new InvalidArgumentException("Unsupported detail width: {$width}");
+        }
+
+        return new self($this->presentation, $this->pageWhen, $width);
     }
 
     public function isPage(Request $request, Model $record): bool

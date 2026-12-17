@@ -383,7 +383,11 @@ export function CrudWidget({
         open={activeRecord !== null}
         onOpenChange={(open) => !open && setActiveRecord(null)}
       >
-        <SheetContent side="right" className="crud-widget-sheet">
+        <SheetContent
+          side="right"
+          className="crud-widget-sheet"
+          data-detail-width={definition.detailWidth ?? "md"}
+        >
           {activeRecord && (
             <CrudShow
               resource={definition}

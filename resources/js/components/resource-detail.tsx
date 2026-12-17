@@ -4,6 +4,7 @@ import { createElement, lazy, Suspense } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import { Sheet, SheetContent } from '@admin-panel/ui/components/ui/sheet';
 import { preserveCurrentQuery } from '@admin-panel/crud/lib/preserve-query';
+import type { CrudDefinition } from '@admin-panel/crud/components/crud/types';
 
 type Detail = {
   component: string;
@@ -81,6 +82,7 @@ export function ResourceDetailSheet() {
     detailId,
     edit,
     editId,
+    resource,
     routes,
     errors = {},
     oldValues = {},
@@ -91,6 +93,7 @@ export function ResourceDetailSheet() {
     detailId?: string;
     edit?: Detail;
     editId?: string;
+    resource?: CrudDefinition;
     routes?: { index?: string };
     errors?: Record<string, string>;
     oldValues?: Record<string, unknown>;
@@ -125,6 +128,7 @@ export function ResourceDetailSheet() {
             side="right"
             showCloseButton
             className="crud-widget-sheet"
+            data-detail-width={sheet.data === 'detail' ? resource?.detailWidth ?? 'md' : undefined}
           >
             <Suspense fallback={null}>
               <ResourceDetailContent

@@ -478,6 +478,22 @@ final class CustomerResource extends AdminPanelResource
 }
 ```
 
+### 详情抽屉宽度
+
+资源列表和嵌入式 CRUD 组件的详情抽屉默认使用 `md`（640px）。在资源中覆盖 `detail()` 可以调整宽度。
+
+```php
+use Parse\AdminPanel\Resources\Details\Detail;
+
+public static function detail(): Detail
+{
+    return parent::detail()->width('xl');
+}
+```
+
+支持 `sm`（480px）、`md`（640px）、`lg`（768px）、`xl`（896px）和 `2xl`（1024px），按根字号 16px 计算。
+小屏保持全屏。此配置仅作用于详情抽屉，新增和编辑表单仍为 896px，独立详情页布局不变。
+
 ### columns() 参数
 
 `columns()` 定义列表页的每一列。除以下列出的键外，其他自定义键会原样透传给前端。

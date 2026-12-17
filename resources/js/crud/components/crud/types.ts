@@ -129,6 +129,7 @@ export type CrudFieldGroup = {
 };
 
 export type CrudDefinition = {
+  detailWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   title: string;
   singularLabel: string;
   description?: string | null;
