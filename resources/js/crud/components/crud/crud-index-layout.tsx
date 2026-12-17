@@ -17,7 +17,7 @@ export function CrudIndexLayout({
   }
 
   return (
-    <div className="flex w-full flex-col gap-6">
+    <div className={header.tabs?.length ? 'flex w-full flex-col gap-4' : 'flex w-full flex-col gap-6'}>
       <PageHeader
         title={header.title}
         description={header.description}

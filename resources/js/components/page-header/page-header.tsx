@@ -28,7 +28,7 @@ export function PageHeader({
   description,
   tabs,
   activeTab,
-  tabsVariant = 'segmented',
+  tabsVariant = 'line',
 }: {
   title?: string;
   description?: string;
@@ -60,7 +60,7 @@ export function PageHeader({
             variant={tabsVariant === 'line' ? 'line' : undefined}
             className={
               tabsVariant === 'line'
-                ? 'h-auto w-full justify-start gap-6 bg-transparent'
+                ? 'page-header-tabs w-full justify-start gap-1 overflow-x-auto p-0'
                 : 'h-9 max-w-full justify-start gap-0.5 overflow-x-auto rounded-[10px] border border-border/70 bg-muted/50 p-px'
             }
           >
@@ -72,7 +72,7 @@ export function PageHeader({
                 render={<Link href={tab.href} />}
                 className={
                   tabsVariant === 'line'
-                    ? 'flex-none justify-start px-0 py-2 text-base after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:opacity-0 after:transition-opacity data-active:after:opacity-100'
+                    ? 'h-full flex-none rounded-none rounded-t-md border-0 px-4 py-0 text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:ring-0 data-active:font-semibold'
                     : 'h-8 min-w-25 flex-none justify-center rounded-[10px] px-3 py-1.5 text-sm font-medium data-active:bg-primary data-active:text-primary-foreground data-active:shadow-none'
                 }
               >
