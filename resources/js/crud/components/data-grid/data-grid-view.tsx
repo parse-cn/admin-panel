@@ -129,11 +129,7 @@ export function DataGridView({
           <DataGridColumnHeader
             column={tableColumn}
             title={column.label}
-            className={
-              column.type === 'decimal' || column.type === 'signed-decimal'
-                ? 'w-full justify-end whitespace-nowrap'
-                : 'whitespace-nowrap'
-            }
+            className="whitespace-nowrap"
           />
         ),
         cell: ({ row }) => {
@@ -206,10 +202,7 @@ export function DataGridView({
         meta: {
           headerTitle: column.label,
           fill: true,
-          cellClassName:
-            column.type === 'decimal' || column.type === 'signed-decimal'
-              ? 'text-right whitespace-nowrap'
-              : 'whitespace-nowrap',
+          cellClassName: 'whitespace-nowrap',
         },
       })),
       ...(showRowActions
