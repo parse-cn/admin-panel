@@ -516,7 +516,7 @@ final class CustomerResource extends AdminPanelResource
 | `text` | 纯文本（默认） | — |
 | `badge` | 状态徽章，浅色胶囊，值经 `options` 映射 | `options` 中每项可配 `variant`（`default`/`primary`/`secondary`/`info`/`success`/`warning`/`destructive`/`focus`/`invert`）、`icon`（Remix 图标名）、`dot`（圆点）、`pulse`（圆点呼吸闪烁）、`className` |
 | `boolean` | ✓/– 布尔展示，文案取 i18n 的 boolean 选项 | — |
-| `datetime` | 按 Panel 时区与语言格式化 | — |
+| `datetime` | 按 Panel 时区显示日期和时间 | `dateTimeLayout` 默认 `inline`，按当前语言显示。设为 `stacked` 时，列表分两行显示 `YYYY-MM-DD` 和 `HH:mm:ss`，详情页保持原格式 |
 | `decimal` | 金额展示（字符串精度，不转 Number） | — |
 | `signed-decimal` | 带符号金额，正负着色 | `signedColorReference`：指定判断内部流动的参照列 |
 | `identity` | 头像/图标 + 标题 + 副标题的实体列 | `subtitle`：副标题列名；`avatar`：头像 URL 列名；`icon`：无头像时显示的 Remix 图标名 |
@@ -553,6 +553,12 @@ public static function columns(): array
         ],
     ];
 }
+```
+
+列表中按面板时区分两行显示创建时间，保留原字段排序：
+
+```php
+['name' => 'created_at', 'label' => '创建时间', 'type' => 'datetime', 'dateTimeLayout' => 'stacked', 'sortable' => true],
 ```
 
 ### fields() 参数

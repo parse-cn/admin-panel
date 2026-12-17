@@ -71,6 +71,7 @@ export type CrudColumn = {
   copyable?: boolean;
   truncate?: boolean;
   truncateMiddle?: boolean;
+  dateTimeLayout?: 'inline' | 'stacked';
   signedColorReference?: string;
   currencyField?: string;
   showCurrencyCode?: boolean;

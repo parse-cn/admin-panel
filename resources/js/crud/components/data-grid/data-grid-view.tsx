@@ -135,6 +135,7 @@ export function DataGridView({
         cell: ({ row }) => {
           const cell = (
             <CrudCell
+              inGrid
               collapseJson
               column={
                 column.type === 'text' && column.truncate === undefined

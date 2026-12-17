@@ -8,6 +8,7 @@ import type { AdminPanelPageProps } from '../../../types';
 import type { CrudColumn, CrudRecord } from './types';
 
 type CrudCellProps = {
+  inGrid?: boolean;
   collapseJson?: boolean;
   column: CrudColumn;
   href?: string;
@@ -34,7 +35,37 @@ const detailLinkClassName =
 const detailLinkTextClassName =
   'relative truncate after:absolute after:right-0 after:bottom-0 after:left-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:opacity-0 after:transition-[transform,opacity] after:duration-280 after:ease-out group-hover/detail-link:after:scale-x-100 group-hover/detail-link:after:opacity-100 group-focus-visible/detail-link:after:scale-x-100 group-focus-visible/detail-link:after:opacity-100 motion-reduce:after:transition-none';
 
+function StackedDateTime({ date, timeZone }: { date: Date; timeZone: string }) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const { year, month, day, hour, minute, second } = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+  const dayText = `${year}-${month}-${day}`;
+  const timeText = `${hour}:${minute}:${second}`;
+
+  return (
+    <time
+      dateTime={date.toISOString()}
+      title={`${dayText} ${timeText} · ${timeZone}`}
+      className="block whitespace-nowrap tabular-nums"
+    >
+      <span className="block">{dayText}</span>
+      <span className="block text-xs text-muted-foreground">{timeText}</span>
+    </time>
+  );
+}
+
 export function CrudCell({
+  inGrid,
   collapseJson,
   column,
   href,
@@ -202,6 +233,11 @@ export function CrudCell({
 
   if (column.type === 'datetime') {
     const date = new Date(String(value));
+    if (Number.isNaN(date.getTime())) return <span>{String(value)}</span>;
+    if (inGrid && column.dateTimeLayout === 'stacked') {
+      return <StackedDateTime date={date} timeZone={panel.timezone} />;
+    }
+
     const locale = i18n.locale.replace('_', '-');
     const formatter = new Intl.DateTimeFormat(
       locale,
@@ -222,11 +258,7 @@ export function CrudCell({
           },
     );
 
-    return (
-      <span>
-        {Number.isNaN(date.getTime()) ? String(value) : formatter.format(date)}
-      </span>
-    );
+    return <span>{formatter.format(date)}</span>;
   }
 
   if (column.type === 'decimal' || column.type === 'signed-decimal') {
