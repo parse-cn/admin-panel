@@ -18,7 +18,8 @@
         }
 
         &::after {
-            bottom: 0;
+            inset: auto 0 0;
+            height: 2px;
             background-color: currentColor;
         }
     }
