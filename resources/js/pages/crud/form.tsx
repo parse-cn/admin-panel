@@ -22,7 +22,7 @@ export default function CrudFormPage(props: CrudFormProps) {
         title: props.resource.title,
       }}
       title={title}
-      user={auth.user ?? { email: null, name: null }}
+      user={auth.user}
     >
       <CrudForm {...props} />
     </AdminPanelLayout>

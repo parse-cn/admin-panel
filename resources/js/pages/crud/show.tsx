@@ -18,7 +18,7 @@ export default function CrudShowPage(
         title: props.resource.title,
       }}
       title={props.resource.singularLabel}
-      user={auth.user ?? { email: null, name: null }}
+      user={auth.user}
     >
       <Suspense fallback={null}>
         <ResourceDetailContent

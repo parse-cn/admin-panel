@@ -11,7 +11,7 @@ import {
 import { ResourceDetailSheet } from '../components/resource-detail';
 import { AdminPanelI18nProvider } from '../i18n/admin-panel-i18n';
 import { useAdminPanelI18n } from '../i18n/admin-panel-i18n';
-import type { AdminPanelPageProps, AdminPanelUser } from '../types';
+import type { AdminPanelPageProps } from '../types';
 
 type AdminPanelLayoutProps = {
   accountMenuItems?: AppShellAccountMenuItem[];
@@ -21,7 +21,7 @@ type AdminPanelLayoutProps = {
   navigation: AdminPanelPageProps['navigation'];
   parent?: AppShellParent;
   title: string;
-  user: AdminPanelUser;
+  user: AdminPanelPageProps['auth']['user'];
 };
 
 function resolveThemeVariables(
@@ -283,7 +283,7 @@ function LocalizedAdminPanelLayout({
         sidebarDefaultOpen={sidebarOpen}
         themeStorageKey="parse-admin-panel-theme"
         title={resolvedTitle}
-        user={props.auth.user ?? { email: null, name: null }}
+        user={props.auth.user ?? { avatar: null, email: null, name: null }}
       >
         {children}
         <ResourceDetailSheet />

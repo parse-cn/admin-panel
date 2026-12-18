@@ -67,7 +67,7 @@ export type ProfilePageProps = AdminPanelPageProps & {
 export default function Profile() {
   const {
     activeTab = 'profile',
-    auth,
+    auth: { user },
     avatarUploadUrl,
     navigation,
     profile,
@@ -78,9 +78,9 @@ export default function Profile() {
     translations,
   } = usePage<ProfilePageProps>().props;
   const { t } = useAdminPanelI18n();
-  const [avatarPath, setAvatarPath] = useState(auth.user?.avatarPath ?? '');
+  const [avatarPath, setAvatarPath] = useState(user?.avatarPath ?? '');
   const [avatarPreview, setAvatarPreview] = useState<string | null>(
-    auth.user?.avatar ?? null,
+    user?.avatar ?? null,
   );
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const avatarUpload = useAppHttp<
@@ -88,7 +88,7 @@ export default function Profile() {
     { path: string; url: string }
   >({ file: null });
 
-  if (!auth.user || !navigation) {
+  if (!user || !navigation) {
     return null;
   }
 
@@ -110,7 +110,7 @@ export default function Profile() {
     <AdminPanelLayout
       navigation={navigation}
       title={translations.title}
-      user={auth.user}
+      user={user}
     >
       <Head title={translations.title} />
       <div className="mx-auto w-full">
@@ -155,10 +155,10 @@ export default function Profile() {
                             <Avatar className="size-12 border">
                               <AvatarImage
                                 src={avatarPreview ?? undefined}
-                                alt={auth.user.name ?? translations.avatar}
+                                alt={user.name ?? translations.avatar}
                               />
                               <AvatarFallback>
-                                {(auth.user.name ?? 'M')
+                                {(user.name ?? 'M')
                                   .slice(0, 1)
                                   .toUpperCase()}
                               </AvatarFallback>

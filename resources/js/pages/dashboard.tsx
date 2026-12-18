@@ -6,14 +6,13 @@ import type { AdminPanelPageProps } from '../types';
 
 export default function Dashboard() {
   const { auth, navigation } = usePage<AdminPanelPageProps>().props;
-  const user = auth.user ?? { email: null, name: null };
   const title =
     navigation.groups
       .flatMap((group) => group.items)
       .find((item) => item.href === navigation.dashboard)?.label ?? 'Dashboard';
 
   return (
-    <AdminPanelLayout navigation={navigation} title={title} user={user}>
+    <AdminPanelLayout navigation={navigation} title={title} user={auth.user}>
       <DashboardContent />
     </AdminPanelLayout>
   );

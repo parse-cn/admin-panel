@@ -12,7 +12,7 @@ export default function CrudIndexPage(props: CrudIndexProps) {
       contentClassName={props.indexHeader ? 'pt-0 pb-5' : undefined}
       navigation={navigation}
       title={props.resource.title}
-      user={auth.user ?? { email: null, name: null }}
+      user={auth.user}
     >
       <CrudIndexLayout header={props.indexHeader}>
         <CrudIndex {...props} />
